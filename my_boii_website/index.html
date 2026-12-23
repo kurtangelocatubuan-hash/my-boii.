@@ -265,9 +265,9 @@ This one's yours, Loveyy ko. Always remember that you're appreciated, you're val
       <div class="wrap">
         <div class="section-head"><div class="eyebrow">little keepsakes</div><h2>Our Photo Garden 📸</h2><p>Little pieces of us, kept in one place. Tap any photo to take a closer look.</p></div>
         <div class="gallery">
-          <button class="gallery-item side-photo" type="button" data-full="photos/memory-laptop.webp" aria-label="Open laptop memory"><img src="photos/memory-laptop.webp" alt="A photo of a laptop showing a video call"><span class="photo-caption">A little moment together 💚</span></button>
+          <button class="gallery-item side-photo" type="button" data-full="photos/memory-laptop.webp" aria-label="Open laptop memory"><img src="photos/memory-laptop.webp" alt="A photo of a laptop showing a video call"></button>
           <button class="gallery-item conversation-photo" type="button" data-full="photos/our-conversation.webp" aria-label="Open our conversation"><img src="photos/our-conversation.webp" alt="A playful conversation screenshot"><span class="photo-caption">A conversation I'll keep coming back to 💬</span></button>
-          <button class="gallery-item side-photo" type="button" data-full="photos/memory-camera.webp" aria-label="Open camera memory"><img src="photos/memory-camera.webp" alt="A mirror photo holding a camera"><span class="photo-caption">One for the memory garden 📷</span></button>
+          <button class="gallery-item side-photo" type="button" data-full="photos/memory-camera.webp" aria-label="Open camera memory"><img src="photos/memory-camera.webp" alt="A mirror photo holding a camera"></button>
         </div>
       </div>
       <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button><img id="lightboxImage" src="" alt=""><p id="lightboxCaption"></p></div>
@@ -335,7 +335,7 @@ This one's yours, Loveyy ko. Always remember that you're appreciated, you're val
     document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', () => {
       lightboxImage.src = item.dataset.full;
       lightboxImage.alt = item.querySelector('img').alt;
-      lightboxCaption.textContent = item.querySelector('.photo-caption').textContent;
+      lightboxCaption.textContent = item.querySelector('.photo-caption')?.textContent || '';
       lightbox.classList.add('open');
     }));
     function closeLightbox() { lightbox.classList.remove('open'); lightboxImage.src = ''; }
